@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Briefcase, ChevronDown } from 'lucide-react';
+import { Briefcase, ChevronDown, ExternalLink } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import Badge from '../components/common/Badge';
 import GlassCard from '../components/common/GlassCard';
@@ -13,9 +13,9 @@ export default function ExperiencePage() {
     <div className="space-y-6">
       <PageHeader
         icon={Briefcase}
-        kicker="Career Timeline"
-        title="Professional experience"
-        description="Expand a role for highlights and the stack used on that team."
+        kicker="Engineering Experience"
+        title="Professional projects & delivery"
+        description="Expand an engineering project or client engagement for key highlights and stack details."
       />
 
       <div className="relative border-l border-line ml-3 space-y-4">
@@ -39,7 +39,9 @@ export default function ExperiencePage() {
                       </span>
                     </h3>
                     <p className="text-xs font-mono text-ink-muted mt-1">
-                      {exp.period} · {exp.location} · {exp.type}
+                      {[exp.period, exp.location, exp.type]
+                        .filter(Boolean)
+                        .join(' · ')}
                     </p>
                     <p className="text-sm text-ink-secondary mt-2">
                       {exp.description}
@@ -57,12 +59,24 @@ export default function ExperiencePage() {
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
-                    <div className="flex flex-wrap gap-1.5">
-                      {exp.skills.map((skill) => (
-                        <Badge key={skill} variant="tech">
-                          {skill}
-                        </Badge>
-                      ))}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <div className="flex flex-wrap gap-1.5">
+                        {exp.skills.map((skill) => (
+                          <Badge key={skill} variant="tech">
+                            {skill}
+                          </Badge>
+                        ))}
+                      </div>
+                      {exp.url && (
+                        <a
+                          href={exp.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-xs font-mono quiet-link inline-flex items-center gap-1"
+                        >
+                          <ExternalLink size={12} /> Visit platform
+                        </a>
+                      )}
                     </div>
                   </div>
                 )}
