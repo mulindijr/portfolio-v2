@@ -1,11 +1,18 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   Activity,
   CalendarCheck,
   Circle,
+  Cpu,
+  Download,
   FileText,
+  FolderKanban,
   GitCommitHorizontal,
+  GraduationCap,
   HeartHandshake,
+  Layers,
   Mail,
   MapPin,
   Rocket,
@@ -21,16 +28,31 @@ import { useApp } from '../hooks/useApp';
 
 const statIcons = {
   CalendarCheck,
-  Rocket,
+  Cpu,
+  FolderKanban,
   GitCommitHorizontal,
+  GraduationCap,
   HeartHandshake,
+  Layers,
+  Rocket,
 };
 
 export default function OverviewPage() {
-  const { personal, stats, quickTools, recentActivity, projects } =
+  const { personal, resume, stats, quickTools, recentActivity, projects } =
     PORTFOLIO_DATA;
   const { copyText } = useApp();
+  const prefersReducedMotion = useReducedMotion();
+  const [roleIndex, setRoleIndex] = useState(0);
   const featured = projects.filter((project) => project.featured).slice(0, 3);
+  const roles = personal.roles ?? [personal.title];
+
+  useEffect(() => {
+    if (prefersReducedMotion || roles.length <= 1) return undefined;
+    const id = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+    }, 2800);
+    return () => window.clearInterval(id);
+  }, [prefersReducedMotion, roles.length]);
 
   return (
     <div className="space-y-6">
@@ -46,15 +68,39 @@ export default function OverviewPage() {
           <div className="flex-1 space-y-3 min-w-0 p-6 md:p-8">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-app border border-line text-ink-secondary text-xs font-mono font-medium">
               <Sparkles size={14} />
-              <span>Developer Control Center</span>
+              <span>{personal.handle} · Developer Console</span>
             </div>
             <div>
               <h1 className="text-2xl md:text-4xl font-extrabold text-title tracking-tight">
                 {personal.name}
               </h1>
-              <p className="text-ink-secondary font-medium mt-1">
-                {personal.title}
-              </p>
+              <div className="mt-1 flex flex-wrap items-center gap-2 text-ink-secondary font-medium">
+                <span>{personal.title}</span>
+                {roles.length > 1 && (
+                  <>
+                    <span className="text-ink-muted">·</span>
+                    <span className="inline-flex items-center font-mono text-xs px-2.5 py-0.5 rounded-full bg-app border border-line text-title min-w-[11rem] justify-center">
+                      <AnimatePresence mode="wait">
+                        <motion.span
+                          key={roles[roleIndex]}
+                          initial={
+                            prefersReducedMotion ? false : { opacity: 0, y: 4 }
+                          }
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={
+                            prefersReducedMotion
+                              ? undefined
+                              : { opacity: 0, y: -4 }
+                          }
+                          transition={{ duration: 0.25 }}
+                        >
+                          {roles[roleIndex]}
+                        </motion.span>
+                      </AnimatePresence>
+                    </span>
+                  </>
+                )}
+              </div>
             </div>
             <p className="text-ink-secondary text-sm md:text-base max-w-2xl leading-relaxed">
               {personal.bio}
@@ -74,9 +120,17 @@ export default function OverviewPage() {
                 <FileText size={14} />
                 View resume
               </Button>
+              <Button
+                variant="outline"
+                href={resume.pdfUrl}
+                download={resume.filename}
+              >
+                <Download size={14} />
+                Get resume (PDF)
+              </Button>
               <Button variant="outline" to="/contact">
                 <Mail size={14} />
-                Contact me
+                Connect with me
               </Button>
             </div>
           </div>
@@ -91,12 +145,14 @@ export default function OverviewPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <GlassCard className="space-y-4">
-          <h2 className="text-sm font-semibold text-title">System information</h2>
+          <h2 className="text-sm font-semibold text-title">
+            System information
+          </h2>
           <TerminalBlock
             title="console — whoami"
             lines={[
               '$ whoami',
-              personal.name,
+              `${personal.name} (${personal.handle})`,
               '$ role',
               personal.title,
               '$ location',
@@ -139,7 +195,9 @@ export default function OverviewPage() {
 
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-sm font-semibold text-title">Featured projects</h2>
+          <h2 className="text-sm font-semibold text-title">
+            Featured projects
+          </h2>
           <Link to="/projects" className="text-xs font-mono quiet-link">
             View registry
           </Link>
@@ -150,8 +208,9 @@ export default function OverviewPage() {
               <GlassCard hover padding="p-0" className="overflow-hidden h-full">
                 <img
                   src={project.image}
-                  alt=""
-                  className="h-32 w-full object-cover"
+                  alt={project.title}
+                  loading="lazy"
+                  className="h-32 w-full object-cover object-top"
                 />
                 <div className="p-4 space-y-2">
                   <Badge variant="tech">{project.category}</Badge>
@@ -160,14 +219,16 @@ export default function OverviewPage() {
                     {project.shortDescription}
                   </p>
                   <div className="flex flex-wrap gap-1.5 pt-1">
-                    {Object.entries(project.metrics).map(([key, value]) => (
-                      <span
-                        key={key}
-                        className="text-[10px] font-mono text-ink-muted"
-                      >
-                        {value}
-                      </span>
-                    ))}
+                    {Object.entries(project.metrics ?? {}).map(
+                      ([key, value]) => (
+                        <span
+                          key={key}
+                          className="text-[10px] font-mono text-ink-muted"
+                        >
+                          {value}
+                        </span>
+                      )
+                    )}
                   </div>
                 </div>
               </GlassCard>
@@ -180,7 +241,7 @@ export default function OverviewPage() {
         <GlassCard className="space-y-4">
           <div className="flex items-center gap-2 text-sm font-semibold text-title">
             <Activity size={16} className="text-ink-muted" />
-            Activity feed
+            Recent work & builds
           </div>
           <ol className="space-y-3">
             {recentActivity.map((item) => (
@@ -206,12 +267,14 @@ export default function OverviewPage() {
 
         <GlassCard className="space-y-4">
           <h2 className="text-sm font-semibold text-title">Quick contact</h2>
-          <p className="text-sm text-ink-secondary">
-            Have a role, a system that needs hardening, or a console to design?
-            Drop a note — I typically reply within one business day.
-          </p>
-          <div className="text-xs font-mono p-3 rounded-xl bg-app border border-line">
-            {personal.email}
+          <p className="text-sm text-ink-secondary">{personal.contactIntro}</p>
+          <div className="space-y-2">
+            <div className="text-xs font-mono p-3 rounded-xl bg-app border border-line">
+              {personal.email}
+            </div>
+            <div className="text-xs font-mono p-3 rounded-xl bg-app border border-line text-ink-secondary">
+              {personal.phone} · {personal.location}
+            </div>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button
@@ -223,7 +286,7 @@ export default function OverviewPage() {
               Copy email
             </Button>
             <Button variant="outline" to="/contact">
-              Open workspace
+              Open contact page
             </Button>
           </div>
         </GlassCard>
