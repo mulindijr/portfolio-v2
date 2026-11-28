@@ -5,10 +5,12 @@ import MobileNav from './MobileNav';
 import PageTransition from '../common/PageTransition';
 import CommandPalette from '../common/CommandPalette';
 import ToastStack from '../common/Toast';
+import { PORTFOLIO_DATA } from '../../data/portfolioData';
 
 export default function DashboardLayout() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const currentYear = new Date().getFullYear();
 
   return (
     <div className="min-h-screen bg-sidebar text-ink relative flex flex-col transition-colors duration-300">
@@ -34,6 +36,10 @@ export default function DashboardLayout() {
         >
           <PageTransition />
         </main>
+        <footer className="border-t border-line py-4 px-4 md:px-6 text-center text-xs text-ink-muted no-print">
+          &copy; {currentYear} {PORTFOLIO_DATA.personal.name} (
+          {PORTFOLIO_DATA.personal.handle}). All Rights Reserved.
+        </footer>
       </div>
 
       <CommandPalette />
