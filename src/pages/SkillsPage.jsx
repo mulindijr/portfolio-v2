@@ -24,7 +24,7 @@ export default function SkillsPage() {
         icon={Cpu}
         kicker="Tech Stack & Proficiency"
         title="Core technologies & tooling"
-        description="Filter the catalog by domain. Bars reflect day-to-day fluency, not résumé inflation."
+        description="Filter the catalog by domain. Core stack percentages mirror my portfolio skills breakdown, paired with tools used across production projects."
       />
 
       <div className="flex flex-wrap gap-2">
@@ -48,21 +48,27 @@ export default function SkillsPage() {
                 <h3 className="font-semibold text-title">{skill.name}</h3>
                 <p className="text-xs text-ink-muted mt-0.5">{skill.note}</p>
               </div>
-              <div className="text-right">
-                <p className="text-xs font-mono text-ink-muted">
-                  {skill.level}%
-                </p>
-                <Badge>{skill.years} yrs</Badge>
+              {(skill.level != null || skill.years) && (
+                <div className="text-right flex-shrink-0">
+                  {skill.level != null && (
+                    <p className="text-xs font-mono text-ink-muted">
+                      {skill.level}%
+                    </p>
+                  )}
+                  {skill.years && <Badge>{skill.years} yrs</Badge>}
+                </div>
+              )}
+            </div>
+            {skill.level != null && (
+              <div className="h-2 rounded-full bg-app overflow-hidden">
+                <motion.div
+                  className="h-full rounded-full bg-cta"
+                  initial={{ width: 0 }}
+                  animate={{ width: `${skill.level}%` }}
+                  transition={{ duration: 0.6, ease: 'easeOut' }}
+                />
               </div>
-            </div>
-            <div className="h-2 rounded-full bg-app overflow-hidden">
-              <motion.div
-                className="h-full rounded-full bg-cta"
-                initial={{ width: 0 }}
-                animate={{ width: `${skill.level}%` }}
-                transition={{ duration: 0.6, ease: 'easeOut' }}
-              />
-            </div>
+            )}
             <Badge variant="tech">{skill.category}</Badge>
           </GlassCard>
         ))}
