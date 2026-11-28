@@ -1,10 +1,12 @@
 import { useMemo, useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { Circle, Clock, Copy, Mail } from 'lucide-react';
+import { Circle, Clock, Copy, Mail, MapPin, Phone } from 'lucide-react';
 import {
+  FacebookIcon,
   GithubIcon,
   LinkedinIcon,
   TwitterIcon,
+  WhatsappIcon,
 } from '../components/common/BrandIcons';
 import Button from '../components/common/Button';
 import GlassCard from '../components/common/GlassCard';
@@ -39,10 +41,36 @@ export default function ContactPage() {
     formState: { errors, isSubmitting },
   } = useForm();
 
-  const onSubmit = async () => {
-    await new Promise((resolve) => setTimeout(resolve, 600));
-    addToast('Message queued. I will reply by email.');
-    reset();
+  const onSubmit = async (values) => {
+    try {
+      const formData = new FormData();
+      formData.append('access_key', personal.web3FormsAccessKey);
+      formData.append('name', values.name);
+      formData.append('email', values.email);
+      formData.append('subject', values.subject);
+      formData.append('message', values.message);
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        addToast('Message sent successfully!');
+        reset();
+      } else {
+        addToast(
+          data.message || 'Failed to send the message. Please try again.',
+          'error'
+        );
+      }
+    } catch {
+      addToast(
+        'Network error while sending message. Please try again.',
+        'error'
+      );
+    }
   };
 
   const socials = useMemo(
@@ -58,6 +86,16 @@ export default function ContactPage() {
         href: personal.socials.twitter,
         icon: TwitterIcon,
       },
+      {
+        label: 'Facebook',
+        href: personal.socials.facebook,
+        icon: FacebookIcon,
+      },
+      {
+        label: 'WhatsApp',
+        href: personal.socials.whatsapp,
+        icon: WhatsappIcon,
+      },
     ],
     [personal.socials]
   );
@@ -68,7 +106,7 @@ export default function ContactPage() {
         icon={Mail}
         kicker="Contact Workspace"
         title="Get in touch"
-        description={`Send a scoped note or copy an email. Remote-friendly, typically ${personal.timezone}.`}
+        description={personal.contactIntro}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
@@ -83,6 +121,7 @@ export default function ContactPage() {
               error={errors.name?.message}
               input={
                 <input
+                  placeholder="Your Name"
                   className={inputClass(errors.name)}
                   {...register('name', {
                     required: 'Name is required',
@@ -100,6 +139,7 @@ export default function ContactPage() {
               input={
                 <input
                   type="email"
+                  placeholder="Your Email"
                   className={inputClass(errors.email)}
                   {...register('email', {
                     required: 'Email is required',
@@ -116,6 +156,7 @@ export default function ContactPage() {
               error={errors.subject?.message}
               input={
                 <input
+                  placeholder="Subject"
                   className={inputClass(errors.subject)}
                   {...register('subject', {
                     required: 'Subject is required',
@@ -129,12 +170,13 @@ export default function ContactPage() {
               input={
                 <textarea
                   rows={5}
+                  placeholder="Message"
                   className={inputClass(errors.message)}
                   {...register('message', {
                     required: 'Message is required',
                     minLength: {
-                      value: 20,
-                      message: 'Share a bit more context (20+ characters)',
+                      value: 10,
+                      message: 'Share a bit more context (10+ characters)',
                     },
                   })}
                 />
@@ -153,8 +195,8 @@ export default function ContactPage() {
               Availability
             </div>
             <p className="text-sm text-ink-secondary">
-              Currently {personal.timezone}
-              {localTime ? ` · ${localTime}` : ''} · {personal.status}
+              {personal.timezone}
+              {localTime ? ` · ${localTime}` : ''}
             </p>
             <div className="inline-flex items-center gap-2 text-xs font-mono text-ink-secondary">
               <Circle size={8} className="fill-success text-success" />
@@ -163,10 +205,25 @@ export default function ContactPage() {
           </GlassCard>
 
           <GlassCard className="space-y-3">
-            <p className="text-sm font-semibold text-title">Direct email</p>
-            <p className="text-xs font-mono text-ink-secondary break-all">
-              {personal.email}
-            </p>
+            <p className="text-sm font-semibold text-title">Direct details</p>
+            <div className="space-y-2.5 text-xs text-ink-secondary">
+              <div className="flex items-start gap-2.5">
+                <MapPin size={14} className="text-ink-muted mt-0.5 shrink-0" />
+                <span>{personal.location}</span>
+              </div>
+              <div className="flex items-center gap-2.5 font-mono">
+                <Phone size={14} className="text-ink-muted shrink-0" />
+                <a href={personal.phoneHref} className="quiet-link">
+                  {personal.phone}
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5 font-mono break-all">
+                <Mail size={14} className="text-ink-muted shrink-0" />
+                <a href={personal.socials.email} className="quiet-link">
+                  {personal.email}
+                </a>
+              </div>
+            </div>
             <Button
               variant="outline"
               onClick={() =>
@@ -217,5 +274,5 @@ function Field({ label, error, input }) {
 function inputClass(error) {
   return `w-full rounded-xl px-3 py-2 text-sm bg-app border ${
     error ? 'border-danger' : 'border-line'
-  } text-ink outline-none focus:border-ink`;
+  } text-ink placeholder:text-ink-muted outline-none focus:border-ink`;
 }
