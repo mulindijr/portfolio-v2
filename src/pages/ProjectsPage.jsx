@@ -18,7 +18,10 @@ export default function ProjectsPage() {
     () =>
       filter === 'All'
         ? projects
-        : projects.filter((project) => project.category === filter),
+        : projects.filter(
+            (project) =>
+              project.category === filter || project.tags?.includes(filter)
+          ),
     [filter, projects]
   );
 
@@ -38,7 +41,7 @@ export default function ProjectsPage() {
         icon={FolderKanban}
         kicker="Project Registry"
         title="Featured engineering projects"
-        description="Filter the repository, then open a card for architecture notes, features, and links."
+        description="Projects that highlight user-friendly interfaces and robust back-end solutions. Filter the registry, then open a card for details and links."
       />
 
       <div className="flex flex-wrap gap-2">
@@ -69,15 +72,18 @@ export default function ProjectsPage() {
             >
               <img
                 src={project.image}
-                alt=""
-                className="h-40 w-full object-cover"
+                alt={project.title}
+                loading="lazy"
+                className="h-40 w-full object-cover object-top"
               />
               <div className="p-5 space-y-3">
                 <div className="flex items-center gap-2">
                   <Badge variant="tech">{project.category}</Badge>
                   <Badge status={project.status}>{project.status}</Badge>
                 </div>
-                <h3 className="text-lg font-bold text-title">{project.title}</h3>
+                <h3 className="text-lg font-bold text-title">
+                  {project.title}
+                </h3>
                 <p className="text-xs text-ink-secondary leading-relaxed line-clamp-2">
                   {project.shortDescription}
                 </p>
@@ -89,22 +95,30 @@ export default function ProjectsPage() {
               </div>
             </button>
             <div className="px-5 pb-5 mt-auto flex items-center gap-3">
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-xs quiet-link flex items-center gap-1 font-mono font-medium"
-              >
-                <ExternalLink size={12} /> Live demo
-              </a>
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-xs text-ink-muted hover:text-ink flex items-center gap-1 font-mono"
-              >
-                <GithubIcon size={12} /> Source
-              </a>
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs quiet-link flex items-center gap-1 font-mono font-medium"
+                >
+                  <ExternalLink size={12} /> Live demo
+                </a>
+              )}
+              {project.githubUrl ? (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs text-ink-muted hover:text-ink flex items-center gap-1 font-mono"
+                >
+                  <GithubIcon size={12} /> Source
+                </a>
+              ) : (
+                <span className="text-xs text-ink-muted font-mono">
+                  Private enterprise repo
+                </span>
+              )}
             </div>
           </GlassCard>
         ))}
