@@ -6,8 +6,15 @@ import GlassCard from '../components/common/GlassCard';
 import PageHeader from '../components/common/PageHeader';
 
 export default function ResumePage() {
-  const { personal, resume, experience, education, skills, services } =
-    PORTFOLIO_DATA;
+  const {
+    personal,
+    resume,
+    experience,
+    education,
+    achievements,
+    skills,
+    services,
+  } = PORTFOLIO_DATA;
 
   const printResume = () => window.print();
 
@@ -18,10 +25,10 @@ export default function ResumePage() {
           icon={FileText}
           kicker="Interactive Resume Viewer"
           title={`${personal.name} — Resume`}
-          description={`${resume.lastUpdated} · ${resume.version} · Save as PDF from the print dialog.`}
+          description={resume.subtitle}
           actions={
             <div className="flex flex-wrap gap-2">
-              <Button onClick={printResume}>
+              <Button href={resume.pdfUrl} download={resume.filename}>
                 <Download size={14} />
                 Download PDF
               </Button>
@@ -36,28 +43,30 @@ export default function ResumePage() {
 
       <GlassCard padding="p-6 md:p-10" className="print-resume space-y-8">
         <header className="space-y-2 border-b border-line pb-6">
-          <h2 className="text-3xl font-extrabold text-title">{personal.name}</h2>
+          <h2 className="text-3xl font-extrabold text-title">
+            {personal.name}
+          </h2>
           <p className="text-ink-secondary font-medium">{personal.title}</p>
           <p className="text-sm text-ink-secondary max-w-3xl">
             {personal.tagline}
           </p>
           <p className="text-xs font-mono text-ink-muted">
-            {personal.email} · {personal.location} · {personal.timezone}
+            {personal.email} · {personal.phone} · {personal.location}
           </p>
         </header>
 
         <section className="space-y-2">
           <h3 className="text-xs font-mono uppercase tracking-wider text-title">
-            Summary
+            Profile Statement
           </h3>
           <p className="text-sm text-ink-secondary leading-relaxed">
-            {personal.bio}
+            {personal.philosophy}
           </p>
         </section>
 
         <section className="space-y-4">
           <h3 className="text-xs font-mono uppercase tracking-wider text-title">
-            Experience
+            Engineering Experience & Projects
           </h3>
           {experience.map((exp) => (
             <div key={exp.id} className="space-y-2">
@@ -87,6 +96,19 @@ export default function ResumePage() {
             </p>
           ))}
         </section>
+
+        {achievements?.length > 0 && (
+          <section className="space-y-2">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-title">
+              Key Achievements
+            </h3>
+            <ul className="list-disc pl-5 text-sm text-ink-secondary space-y-1">
+              {achievements.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="space-y-2">
           <h3 className="text-xs font-mono uppercase tracking-wider text-title">
