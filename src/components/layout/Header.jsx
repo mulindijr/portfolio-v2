@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Menu,
   Sun,
@@ -41,11 +41,18 @@ export default function Header({ setMobileOpen }) {
   const currentNav = PORTFOLIO_DATA.navigation.find(
     (nav) => nav.path === location.pathname
   );
-  const pageTitle = currentNav?.label ?? '404';
+  const projectDetailMatch = location.pathname.startsWith('/projects/')
+    ? PORTFOLIO_DATA.projects.find(
+        (project) => `/projects/${project.id}` === location.pathname
+      )
+    : null;
+  const isProjectSubroute = location.pathname.startsWith('/projects/');
+  const pageTitle =
+    currentNav?.label ?? (isProjectSubroute ? 'Not Found' : '404');
 
   return (
     <header className="sticky top-0 z-20 h-16 border-b border-line bg-sidebar/90 backdrop-blur-md flex items-center justify-between px-4 md:px-6 no-print">
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
@@ -55,15 +62,30 @@ export default function Header({ setMobileOpen }) {
           <Menu size={22} />
         </button>
 
-        <div className="flex items-center gap-2 text-xs md:text-sm font-medium">
-          <span className="text-ink-muted font-mono flex items-center gap-1.5">
+        <div className="flex items-center gap-2 text-xs md:text-sm font-medium min-w-0">
+          <span className="text-ink-muted font-mono flex items-center gap-1.5 shrink-0">
             <Sparkles size={14} />
             Console
           </span>
-          <ChevronRight size={14} className="text-ink-muted" />
-          <span className="text-title font-semibold tracking-wide">
-            {pageTitle}
-          </span>
+          <ChevronRight size={14} className="text-ink-muted shrink-0" />
+          {isProjectSubroute ? (
+            <>
+              <Link
+                to="/projects"
+                className="text-ink-muted hover:text-ink transition-colors shrink-0"
+              >
+                Projects
+              </Link>
+              <ChevronRight size={14} className="text-ink-muted shrink-0" />
+              <span className="text-title font-semibold tracking-wide truncate">
+                {projectDetailMatch?.title ?? pageTitle}
+              </span>
+            </>
+          ) : (
+            <span className="text-title font-semibold tracking-wide truncate">
+              {pageTitle}
+            </span>
+          )}
         </div>
       </div>
 
