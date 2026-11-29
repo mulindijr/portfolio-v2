@@ -1,18 +1,19 @@
-import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { ExternalLink, FolderKanban } from 'lucide-react';
+import { useMemo } from 'react';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { ArrowRight, ExternalLink, FolderKanban } from 'lucide-react';
 import { GithubIcon } from '../components/common/BrandIcons';
 import Badge from '../components/common/Badge';
 import GlassCard from '../components/common/GlassCard';
 import PageHeader from '../components/common/PageHeader';
-import ProjectModal from '../components/projects/ProjectModal';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export default function ProjectsPage() {
   const { projects, projectFilters } = PORTFOLIO_DATA;
-  const [filter, setFilter] = useState('All');
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeId = searchParams.get('id');
+
+  const legacyId = searchParams.get('id');
+  const rawCategory = searchParams.get('category') || 'All';
+  const filter = projectFilters.includes(rawCategory) ? rawCategory : 'All';
 
   const visible = useMemo(
     () =>
@@ -25,14 +26,16 @@ export default function ProjectsPage() {
     [filter, projects]
   );
 
-  const active = projects.find((project) => project.id === activeId) || null;
+  if (legacyId) {
+    return <Navigate to={`/projects/${legacyId}`} replace />;
+  }
 
-  const openProject = (id) => {
-    setSearchParams({ id });
-  };
-
-  const closeProject = () => {
-    setSearchParams({});
+  const selectFilter = (category) => {
+    if (category === 'All') {
+      setSearchParams({});
+    } else {
+      setSearchParams({ category });
+    }
   };
 
   return (
@@ -41,7 +44,7 @@ export default function ProjectsPage() {
         icon={FolderKanban}
         kicker="Project Registry"
         title="Featured engineering projects"
-        description="Projects that highlight user-friendly interfaces and robust back-end solutions. Filter the registry, then open a card for details and links."
+        description="Projects that highlight user-friendly interfaces and robust back-end solutions. Filter the registry, then open a project page for architecture notes and links."
       />
 
       <div className="flex flex-wrap gap-2">
@@ -49,7 +52,7 @@ export default function ProjectsPage() {
           <button
             key={category}
             type="button"
-            onClick={() => setFilter(category)}
+            onClick={() => selectFilter(category)}
             className={`filter-chip ${filter === category ? 'filter-chip-active' : ''}`}
           >
             {category}
@@ -65,10 +68,10 @@ export default function ProjectsPage() {
             padding="p-0"
             className="overflow-hidden flex flex-col"
           >
-            <button
-              type="button"
-              onClick={() => openProject(project.id)}
-              className="text-left"
+            <Link
+              to={`/projects/${project.id}`}
+              state={{ category: filter }}
+              className="text-left block group"
             >
               <img
                 src={project.image}
@@ -81,7 +84,7 @@ export default function ProjectsPage() {
                   <Badge variant="tech">{project.category}</Badge>
                   <Badge status={project.status}>{project.status}</Badge>
                 </div>
-                <h3 className="text-lg font-bold text-title">
+                <h3 className="text-lg font-bold text-title group-hover:underline underline-offset-2">
                   {project.title}
                 </h3>
                 <p className="text-xs text-ink-secondary leading-relaxed line-clamp-2">
@@ -93,38 +96,45 @@ export default function ProjectsPage() {
                   ))}
                 </div>
               </div>
-            </button>
-            <div className="px-5 pb-5 mt-auto flex items-center gap-3">
-              {project.demoUrl && (
-                <a
-                  href={project.demoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-xs quiet-link flex items-center gap-1 font-mono font-medium"
-                >
-                  <ExternalLink size={12} /> Live demo
-                </a>
-              )}
-              {project.githubUrl ? (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-xs text-ink-muted hover:text-ink flex items-center gap-1 font-mono"
-                >
-                  <GithubIcon size={12} /> Source
-                </a>
-              ) : (
-                <span className="text-xs text-ink-muted font-mono">
-                  Private enterprise repo
-                </span>
-              )}
+            </Link>
+            <div className="px-5 pb-5 mt-auto flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs quiet-link flex items-center gap-1 font-mono font-medium"
+                  >
+                    <ExternalLink size={12} /> Live demo
+                  </a>
+                )}
+                {project.githubUrl ? (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs text-ink-muted hover:text-ink flex items-center gap-1 font-mono"
+                  >
+                    <GithubIcon size={12} /> Source
+                  </a>
+                ) : (
+                  <span className="text-xs text-ink-muted font-mono">
+                    Private repo
+                  </span>
+                )}
+              </div>
+              <Link
+                to={`/projects/${project.id}`}
+                state={{ category: filter }}
+                className="text-xs font-mono quiet-link inline-flex items-center gap-1"
+              >
+                Details <ArrowRight size={12} />
+              </Link>
             </div>
           </GlassCard>
         ))}
       </div>
-
-      <ProjectModal project={active} onClose={closeProject} />
     </div>
   );
 }

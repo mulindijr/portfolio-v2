@@ -7,6 +7,7 @@ import OverviewPage from './pages/OverviewPage';
 import AboutPage from './pages/AboutPage';
 import SkillsPage from './pages/SkillsPage';
 import ProjectsPage from './pages/ProjectsPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
 import ExperiencePage from './pages/ExperiencePage';
 import EducationPage from './pages/EducationPage';
 import ServicesPage from './pages/ServicesPage';
@@ -25,6 +26,7 @@ export default function App() {
             <Route path="about" element={<AboutPage />} />
             <Route path="skills" element={<SkillsPage />} />
             <Route path="projects" element={<ProjectsPage />} />
+            <Route path="projects/:id" element={<ProjectDetailPage />} />
             <Route path="experience" element={<ExperiencePage />} />
             <Route path="education" element={<EducationPage />} />
             <Route path="services" element={<ServicesPage />} />
