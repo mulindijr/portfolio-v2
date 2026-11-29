@@ -67,7 +67,7 @@ function PaletteDialog({ onClose }) {
       label: project.title,
       hint: project.category,
       icon: FolderKanban,
-      run: () => navigate(`/projects?id=${project.id}`),
+      run: () => navigate(`/projects/${project.id}`),
     }));
 
     const actions = [
