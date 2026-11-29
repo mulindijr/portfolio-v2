@@ -204,7 +204,7 @@ export default function OverviewPage() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {featured.map((project) => (
-            <Link key={project.id} to={`/projects?id=${project.id}`}>
+            <Link key={project.id} to={`/projects/${project.id}`}>
               <GlassCard hover padding="p-0" className="overflow-hidden h-full">
                 <img
                   src={project.image}
