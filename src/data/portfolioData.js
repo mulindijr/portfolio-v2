@@ -2,15 +2,15 @@ export const PORTFOLIO_DATA = {
   personal: {
     name: 'Brian Mulindi',
     handle: 'Mulindi Jr.',
-    title: 'Full-Stack Software Engineer · MERN & Laravel',
+    title: 'Full-Stack Software Engineer · Laravel, React & Node.js',
     roles: [
-      'Fullstack Developer',
-      'MERN Stack Engineer',
-      'Tech Enthusiast',
-      'Cross-Platform Dev',
+      'Full-Stack Software Engineer',
+      'Laravel & React Developer',
+      'API & Systems Architect',
+      'Enterprise ERP & LIMS Dev',
     ],
     tagline:
-      'Designing and developing scalable web applications with React, Next.js, Node.js, Express.js, Laravel, and modern frontend technologies.',
+      'Designing and developing scalable web applications, enterprise systems, and RESTful APIs across Laravel, React, Next.js, TypeScript, Node.js, and modern relational and NoSQL databases.',
     status: 'Available to take on new projects',
     statusType: 'available',
     availabilityShort: 'Available for projects',
@@ -24,7 +24,7 @@ export const PORTFOLIO_DATA = {
     phoneHref: 'tel:+254713621330',
     avatar: '/images/portrait.jpg',
     aboutAvatar: '/images/about-portrait.jpg',
-    bio: "I'm a full-stack developer specializing in the MERN stack (MongoDB, Express, React, Node.js). I build scalable and dynamic web applications, focusing on creating seamless user experiences. I'm always looking to learn and grow while contributing to exciting projects.",
+    bio: "I'm a full-stack software engineer building scalable web applications, enterprise systems, and RESTful APIs across Laravel, React, Next.js, TypeScript, Node.js, Express, MySQL, and MongoDB. From multi-tenant LIMS, retail ERP/POS, and hotel PMS platforms to responsive client interfaces, I focus on clean architecture, reliability, and seamless user experiences.",
     philosophy:
       'Results-driven Full-Stack Software Engineer with hands-on experience designing and developing scalable web applications using Laravel, React, Next.js, Node.js, Express.js, JavaScript, TypeScript, and modern frontend technologies. Experienced in building enterprise-grade RESTful APIs, authentication systems, administrative dashboards, LIMS, hotel management systems, and e-commerce platforms.',
     contactIntro:
@@ -87,20 +87,20 @@ export const PORTFOLIO_DATA = {
   stats: [
     {
       label: 'Portfolio Projects',
-      value: '19',
-      change: 'LIMS, POS, MERN & Laravel',
+      value: '18',
+      change: 'LIMS, ERP/POS, PMS & Web',
       icon: 'Rocket',
     },
     {
       label: 'Services Offered',
-      value: '6',
-      change: 'Web, AI, design & growth',
+      value: '10',
+      change: 'Engineering, APIs, AI & growth',
       icon: 'Layers',
     },
     {
       label: 'Core Technologies',
-      value: '12+',
-      change: 'MERN, Laravel, Python & SQL',
+      value: '14+',
+      change: 'Laravel, React, Node, Python & SQL',
       icon: 'Cpu',
     },
     {
@@ -212,7 +212,7 @@ export const PORTFOLIO_DATA = {
   setup: {
     ide: 'Visual Studio Code',
     os: 'Linux / Windows (WSL2)',
-    stack: 'MERN (MongoDB, Express, React, Node.js) · Laravel',
+    stack: 'Laravel, React, Next.js, Node.js, Express, MySQL, MongoDB',
     workflow: 'Git, GitHub, Composer, npm, Postman, Figma',
     integrations: 'Stripe, M-Pesa, Cloudinary, Nodemailer, Web3Forms',
   },
@@ -257,14 +257,22 @@ export const PORTFOLIO_DATA = {
   recentActivity: [
     {
       id: 1,
-      title: 'Vawa Scents POS & Headless Shop API',
-      timestamp: 'Laravel 9 · MySQL · Daraja M-Pesa · Passport/Sanctum',
+      title: 'ImaraERP & POS (with Headless Shop API)',
+      timestamp: 'Laravel · MySQL · Daraja M-Pesa · Passport/Sanctum',
       details:
-        'Built headless Shop API, dynamic scents CRUD, Safaricom M-Pesa STK Push checkout, wholesale tiers, and optimized stock queries.',
-      badge: 'POS & API',
+        'Multi-branch retail & wholesale ERP with FIFO inventory, accounting ledgers, M-Pesa STK Push checkout, and a headless Shop API.',
+      badge: 'ERP & POS',
     },
     {
       id: 2,
+      title: 'Hotelia PMS (Admin Panel & Laravel 13 API)',
+      timestamp: 'Laravel 13 · React 19 · TanStack Query · Stancl Tenancy',
+      details:
+        'Multi-tenant property management system with tape chart availability, pessimistic booking locks, RBAC, and 231 PHPUnit tests.',
+      badge: 'PMS',
+    },
+    {
+      id: 3,
       title: 'CSI AQM & ESH LIMS',
       timestamp: 'Laravel 12 · Livewire 4 · MySQL · TCPDF / DomPDF',
       details:
@@ -272,78 +280,49 @@ export const PORTFOLIO_DATA = {
       badge: 'LIMS',
     },
     {
-      id: 3,
+      id: 4,
       title: 'KEWI Water LIMS',
       timestamp: 'Laravel 12 · Livewire · Sanctum · DomPDF',
       details:
         'Public tokenized sample submission portal, water monitoring ingest API docs, segregation-of-duties invoice approval, and PDF receipts.',
       badge: 'LIMS',
     },
-    {
-      id: 4,
-      title: 'Vendyt Offline POS & KRA eTIMS',
-      timestamp: 'Laravel 9 · PWA · KRA eTIMS · ESC/POS',
-      details:
-        'Multi-tenant offline-ready ERP/POS with queued KRA eTIMS fiscalization, Superadmin module controls, and thermal receipt printing.',
-      badge: 'POS & eTIMS',
-    },
   ],
 
-  projectFilters: ['All', 'LIMS', 'POS', 'Full-Stack', 'Frontend', 'Backend'],
+  projectFilters: [
+    'All',
+    'LIMS',
+    'ERP & POS',
+    'Full-Stack',
+    'Frontend',
+    'Backend',
+  ],
 
   projects: [
     {
-      id: 'vawa-scents-pos',
-      title: 'Vawa Scents POS & Shop API',
-      category: 'POS',
+      id: 'imara-erp-pos',
+      title: 'ImaraERP & POS',
+      category: 'ERP & POS',
       tags: ['Full-Stack'],
       status: 'Deployed',
       shortDescription:
-        'Multi-branch fragrance retail & wholesale POS with Safaricom M-Pesa STK Push and headless e-commerce API.',
+        'Multi-branch retail & wholesale ERP, POS, FIFO inventory, accounting ledgers, M-Pesa STK Push, and headless Shop API.',
       description:
-        'Enterprise retail and wholesale Point of Sale (POS), FIFO inventory ERP, and headless Shop API built with Laravel 9 for multi-branch fragrance operations — supporting perfume oil-to-bottle matching, 4ml fixed pricing, manager discount approvals, cash register denomination reconciliation, and live React storefront checkout.',
+        'Enterprise Retail & Wholesale ERP, Point of Sale (POS), and headless e-commerce backend (ImaraPOS / Vawa Scents deployment) built with Laravel — combining multi-location FIFO inventory costing, supplier purchases, Chart of Accounts & financial reporting, cash register denomination reconciliation, manager discount approvals, Safaricom M-Pesa Daraja STK Push, and a full Shop API.',
       architecture: [
-        'Laravel 9 modular POS & inventory engine with FIFO batch costing',
-        'Headless Shop REST API with retail/wholesale pricing tiers and Postman spec',
-        'Safaricom Daraja M-Pesa STK Push service and webhook callback handler',
-        'Optimized SQL catalog queries (leftJoinSub) and feature test suite',
+        'Laravel multi-branch ERP & FIFO inventory engine with lot/batch COGS tracking',
+        'Accounting module with Chart of Accounts, bank transfers, expenses & financial reports',
+        'Headless Shop REST API with retail/wholesale pricing tiers, smart cart & Postman spec',
+        'Safaricom Daraja M-Pesa STK Push integration, callback handler & feature test suite',
       ],
       features: [
-        'Fragrance oil-to-bottle auto-matching and 4ml oil fixed pricing',
-        'Headless Shop API with dynamic scents CRUD, smart cart validation & M-Pesa checkout',
-        'Real-time Manager/Admin discount approval requests with token validation',
-        'Cashier register denomination counts, discrepancy tracking & auto-print 80mm/58mm receipts',
+        'Multi-branch POS counter with cash register denominations, discrepancy tracking & 80mm thermal receipts',
+        'Purchases, requisitions, supplier ledgers, customer credit accounts & real-time discount approvals',
+        'Fragrance retail automation: oil-to-bottle auto-matching, 4ml fixed pricing & dynamic scents CRUD',
+        'Headless Shop API powering online catalog, wholesale tiers, top-selling products & M-Pesa checkout',
       ],
-      tech: ['Laravel 9', 'MySQL', 'M-Pesa Daraja', 'REST API', 'Passport'],
-      image: '/images/projects/vawa-scents-pos.svg',
-      demoUrl: null,
-      githubUrl: null,
-      featured: false,
-    },
-    {
-      id: 'vendyt-offline-pos',
-      title: 'Vendyt Offline POS & KRA eTIMS',
-      category: 'POS',
-      tags: ['Full-Stack'],
-      status: 'Deployed',
-      shortDescription:
-        'Multi-tenant offline-ready business management POS with KRA eTIMS fiscalization queue and thermal printing.',
-      description:
-        'Modular Laravel 9 Business Management System & Ultimate POS featuring PWA offline support, cashier PIN lock, 2FA, ESC/POS thermal receipt printing, Hostpay M-Pesa, and a self-contained KRA eTIMS tax compliance queue module.',
-      architecture: [
-        'Modular Laravel 9 ERP (UltimatePOS, Etims, Accounting, Inventory, Superadmin)',
-        'Self-contained KRA eTIMS queue module with product/taxonomy UNSPEC hooks',
-        'PWA offline manifest & assets with ESC/POS thermal printer support',
-        'Multi-tenant Superadmin module installation and business configuration controls',
-      ],
-      features: [
-        'Queued KRA eTIMS fiscalization with manual/credit-sale sync controls',
-        'Cashier PIN lock, 2FA security, and role-based permissions',
-        'Multi-location retail POS, inventory management, and financial reporting',
-        'ESC/POS 80mm thermal receipts, Hostpay M-Pesa, and restaurant KOT modules',
-      ],
-      tech: ['Laravel 9', 'MySQL', 'KRA eTIMS', 'PWA', 'ESC/POS'],
-      image: '/images/projects/vendyt-offline-pos.svg',
+      tech: ['Laravel', 'MySQL', 'M-Pesa Daraja', 'REST API', 'Passport'],
+      image: '/images/projects/imara-erp-pos.svg',
       demoUrl: null,
       githubUrl: null,
       featured: false,
@@ -752,24 +731,25 @@ export const PORTFOLIO_DATA = {
       ],
     },
     {
-      id: 'exp-pos-systems',
-      role: 'Full-Stack POS & E-Commerce Engineer',
-      company: 'Vawa Scents POS & Vendyt Offline POS',
+      id: 'exp-imara-erp-pos',
+      role: 'Full-Stack ERP, POS & API Engineer',
+      company: 'ImaraERP & POS',
       location: 'Nairobi, Kenya',
       period: 'Enterprise Delivery',
-      type: 'Laravel 9 & M-Pesa',
+      type: 'Laravel & M-Pesa',
       description:
-        'Built and customized multi-branch Point of Sale, FIFO inventory, headless e-commerce APIs, and KRA eTIMS fiscalization workflows.',
+        'Built and scaled an enterprise retail & wholesale ERP, multi-branch POS, accounting suite, and headless e-commerce Shop API (deployed for Vawa Scents).',
       highlights: [
-        'Vawa Scents POS & Shop API: Engineered headless storefront APIs (retail & wholesale tiers, dynamic scents, smart cart validation), Safaricom Daraja M-Pesa STK Push checkout, manager discount approvals, and cash register denomination reconciliation.',
-        'Vendyt Offline POS & KRA eTIMS: Worked on the modular KRA eTIMS queue integration, product/taxonomy UNSPEC hooks, and Superadmin tenant configuration controls.',
+        'Engineered the headless Shop REST API with retail & wholesale pricing tiers, dynamic scents CRUD, smart cart validation, and optimized SQL stock queries.',
+        'Integrated Safaricom Daraja M-Pesa STK Push payments, webhook callbacks, and checkout flows for both POS counters and online orders.',
+        'Built real-time Manager/Admin discount approval tokens, cash register denomination reconciliation, FIFO inventory costing, and auto-print 80mm/58mm thermal receipts.',
       ],
       skills: [
-        'Laravel 9',
+        'Laravel',
         'MySQL',
         'M-Pesa Daraja',
-        'KRA eTIMS',
         'REST API',
+        'Passport',
         'ESC/POS',
       ],
     },
@@ -877,25 +857,68 @@ export const PORTFOLIO_DATA = {
 
   services: [
     {
+      id: 'srv-frontend',
+      title: 'Frontend Engineering',
+      icon: 'Monitor',
+      description:
+        'Building fast, responsive, and accessible user interfaces, admin consoles, and component systems using React, Next.js, TypeScript, Tailwind CSS, and Livewire.',
+      deliverables: [
+        'React & Next.js',
+        'Admin Dashboards',
+        'Tailwind CSS',
+        'Livewire UI',
+      ],
+    },
+    {
+      id: 'srv-backend',
+      title: 'Backend Development',
+      icon: 'Server',
+      description:
+        'Architecting scalable server-side systems, multi-tenant platforms, RBAC security, background queues, and relational or NoSQL databases with Laravel, Node.js, and Python.',
+      deliverables: [
+        'Laravel & PHP',
+        'Node.js & Express',
+        'Python & Flask',
+        'MySQL & MongoDB',
+      ],
+    },
+    {
+      id: 'srv-api',
+      title: 'API Design & Integrations',
+      icon: 'Network',
+      description:
+        'Designing versioned RESTful APIs and integrating payment gateways (Safaricom M-Pesa Daraja, Stripe), authentication (Sanctum, JWT), maps, email, and automated PDF/Excel pipelines.',
+      deliverables: [
+        'Versioned REST APIs',
+        'M-Pesa & Stripe',
+        'Sanctum & Swagger',
+        'PDF & Email Flows',
+      ],
+    },
+    {
+      id: 'srv-enterprise',
+      title: 'Enterprise Systems (LIMS, ERP & PMS)',
+      icon: 'Database',
+      description:
+        'Developing and customizing domain-heavy operational software including Laboratory Information Management Systems (LIMS), Retail ERP & POS, and multi-property Hotel PMS.',
+      deliverables: [
+        'LIMS Platforms',
+        'Retail ERP & POS',
+        'Hotel PMS',
+        'Audit Logs & RBAC',
+      ],
+    },
+    {
       id: 'srv-1',
       title: 'Web Development',
       icon: 'Code2',
       description:
-        'I specialize in front-end and back-end development, ensuring that your website is functional, user-friendly, and visually appealing.',
-    },
-    {
-      id: 'srv-2',
-      title: 'Graphic Design',
-      icon: 'Palette',
-      description:
-        'Designing captivating visuals, logos, and promotional materials that perfectly represent your brand and capture your audience’s attention.',
-    },
-    {
-      id: 'srv-3',
-      title: 'Content Writing',
-      icon: 'PenTool',
-      description:
-        'Producing high-quality, engaging, and SEO-friendly content that resonates with your audience and supports your brand goals.',
+        'End-to-end development of modern websites and web applications, ensuring every product is functional, user-friendly, and visually polished across devices.',
+      deliverables: [
+        'Full-Stack Apps',
+        'Responsive Layouts',
+        'SEO-Ready Builds',
+      ],
     },
     {
       id: 'srv-4',
@@ -903,6 +926,27 @@ export const PORTFOLIO_DATA = {
       icon: 'Bot',
       description:
         'I can help you leverage AI to drive growth and innovation, from chatbots and virtual assistants to predictive analytics and machine learning solutions that transform your business.',
+      deliverables: [
+        'AI Chatbots',
+        'Workflow Automation',
+        'Predictive Analytics',
+      ],
+    },
+    {
+      id: 'srv-2',
+      title: 'Graphic Design',
+      icon: 'Palette',
+      description:
+        'Designing captivating visuals, logos, and promotional materials that perfectly represent your brand and capture your audience’s attention.',
+      deliverables: ['Brand Visuals', 'Logos', 'Promotional Media'],
+    },
+    {
+      id: 'srv-3',
+      title: 'Content Writing',
+      icon: 'PenTool',
+      description:
+        'Producing high-quality, engaging, and SEO-friendly content that resonates with your audience and supports your brand goals.',
+      deliverables: ['SEO Copywriting', 'Technical Content', 'Brand Messaging'],
     },
     {
       id: 'srv-5',
@@ -910,6 +954,7 @@ export const PORTFOLIO_DATA = {
       icon: 'TrendingUp',
       description:
         'Helping your business grow by leveraging SEO, PPC, email campaigns, and analytics to boost online visibility and drive results.',
+      deliverables: ['SEO & Analytics', 'Email Campaigns', 'PPC Strategy'],
     },
     {
       id: 'srv-6',
@@ -917,6 +962,11 @@ export const PORTFOLIO_DATA = {
       icon: 'Share2',
       description:
         'Elevating your social media presence through strategic planning, content creation, and community engagement to grow your brand online.',
+      deliverables: [
+        'Content Planning',
+        'Community Engagement',
+        'Brand Growth',
+      ],
     },
   ],
 };
