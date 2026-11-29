@@ -1,9 +1,13 @@
 import {
   Bot,
   Code2,
+  Database,
   Layers,
+  Monitor,
+  Network,
   Palette,
   PenTool,
+  Server,
   Share2,
   TrendingUp,
 } from 'lucide-react';
@@ -16,8 +20,12 @@ import PageHeader from '../components/common/PageHeader';
 const icons = {
   Bot,
   Code2,
+  Database,
+  Monitor,
+  Network,
   Palette,
   PenTool,
+  Server,
   Share2,
   TrendingUp,
 };
@@ -31,10 +39,10 @@ export default function ServicesPage() {
         icon={Layers}
         kicker="Services & Offerings"
         title="Solutions & services"
-        description="I provide high-quality services, from building stunning websites to creating engaging content and cutting-edge AI solutions. Let’s explore how I can help bring your ideas to life."
+        description="From backend systems, frontend apps, and third-party API integrations to enterprise LIMS, ERP/POS, AI solutions, and digital growth."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {services.map((service) => {
           const Icon = icons[service.icon] || Layers;
           return (
